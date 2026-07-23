@@ -1,0 +1,468 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FAFBFC;
+  --color-ink: #0F172A;
+  --color-muted: #64748B;
+  --color-line: #EDEFF2;
+  --color-card: #FFFFFF;
+  --color-orange: #FF6F39;
+  --color-orange-soft: #FFF1EC;
+  --color-orange-medium: #FFA07A;
+  --color-green: #10B981;
+  --color-green-soft: #ECFDF5;
+  --color-brandred: #EF4444;
+  --color-brandred-soft: #FEF2F2;
+  --color-amber: #F59E0B;
+  --color-amber-soft: #FEF3C7;
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "Source Han Sans CN", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "Source Han Sans CN", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "Source Han Sans CN", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body, button, input, select, textarea, code, pre {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Hide Chrome/WebKit native video 3-dot overflow menu & other options */
+  video::-webkit-media-controls-overflow-button {
+    display: none !important;
+  }
+  
+  video::-webkit-media-controls-picture-in-picture-button {
+    display: none !important;
+  }
+}
+
+/* ==================== Beautiful Custom Markdown Body Styling ==================== */
+.markdown-body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  font-size: 0.825rem;
+  line-height: 1.6;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.markdown-body h1 {
+  font-size: 1.35rem;
+  border-bottom: 2px solid var(--color-line);
+  padding-bottom: 0.375rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.2rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.25rem;
+}
+
+.markdown-body h3 {
+  font-size: 1.05rem;
+  color: var(--color-orange);
+  display: flex;
+  items-center: center;
+  gap: 0.5rem;
+}
+
+.markdown-body h4 {
+  font-size: 0.95rem;
+}
+
+.markdown-body p {
+  margin-top: 0px;
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+}
+
+.markdown-body li {
+  margin-bottom: 0.375rem;
+  line-height: 1.55;
+}
+
+.markdown-body li > p {
+  margin-bottom: 0px;
+}
+
+/* Stunning Table Styles for Data Presentation */
+.markdown-body table {
+  width: 100%;
+  margin-top: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.775rem;
+  line-height: 1.5;
+  background-color: var(--color-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.markdown-body table th {
+  background-color: var(--color-orange-soft);
+  color: var(--color-orange);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.75rem 0.875rem;
+  border-bottom: 2px solid var(--color-line);
+  border-right: 1px solid var(--color-line);
+  word-break: keep-all;
+  min-width: 120px;
+}
+
+.markdown-body table th:last-child {
+  border-right: none;
+  word-break: normal;
+  min-width: 220px;
+}
+
+.markdown-body table td {
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--color-line);
+  border-right: 1px solid var(--color-line);
+  color: var(--color-ink);
+  word-break: keep-all;
+  min-width: 120px;
+}
+
+.markdown-body table td:last-child {
+  border-right: none;
+  word-break: normal;
+  min-width: 220px;
+}
+
+.markdown-body table tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-body table tr:nth-child(even) {
+  background-color: rgba(238, 91, 42, 0.015);
+}
+
+/* Custom Callout / Blockquote */
+.markdown-body blockquote {
+  margin: 1.25rem 0px;
+  padding: 0.875rem 1.125rem;
+  border-left: 4px solid var(--color-orange);
+  background-color: var(--color-orange-soft);
+  color: var(--color-ink);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.markdown-body blockquote p:last-child {
+  margin-bottom: 0px;
+}
+
+.markdown-body strong {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.125rem 0.375rem;
+  background-color: var(--color-paper);
+  border-radius: 6px;
+  color: var(--color-orange);
+  font-weight: 600;
+}
+
+.markdown-body pre {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  overflow: auto;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  background-color: var(--color-paper);
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+}
+
+.markdown-body pre code {
+  padding: 0px;
+  background-color: transparent;
+  color: inherit;
+  border-radius: 0px;
+}
+
+.markdown-body hr {
+  height: 1px;
+  padding: 0px;
+  margin: 1.5rem 0px;
+  background-color: var(--color-line);
+  border: 0px;
+}
+
+/* Sleek elegant low-contrast custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25); /* slate-400 with opacity */
+  border-radius: 9999px;
+  transition: background-color 0.15s ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Firefox scrollbar support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+/* Deluxe UX Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-pulseSoft {
+  animation: pulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Card hover scaling and feedback shadow */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.008);
+  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -5px rgba(15, 23, 42, 0.03);
+  border-color: rgba(255, 111, 57, 0.15);
+}
+
+/* Button hover feedback */
+.btn-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -2px rgba(255, 111, 57, 0.2);
+}
+
+/* ==================== PDF Export Canvas Custom Compat Override Rules (Prevent oklch and color-mix errors in html2canvas) ==================== */
+#script-diagnosis-report-pdf-root,
+#script-diagnosis-report-pdf-root * {
+  /* Redefine all CSS custom variables used by Tailwind utility classes inside the PDF to safe standard HEX colors */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-950: #022c22;
+
+  --color-red-500: #ef4444;
+  --color-blue-500: #3b82f6;
+  --color-yellow-500: #eab308;
+
+  --color-orange: #ff6f39;
+  --color-orange-soft: #fff1ec;
+  --color-orange-medium: #ffa07a;
+
+  --color-green-50: #ecfdf5;
+  --color-green-200: #a7f3d0;
+  --color-green-500: #10b981;
+  --color-green-600: #059669;
+  --color-green-700: #047857;
+
+  --color-amber-50: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+
+  --color-rose-50: #fef2f2;
+  --color-rose-200: #fecaca;
+  --color-rose-500: #ef4444;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+
+  --color-line: #edeef2;
+  --color-muted: #64748b;
+  --color-paper: #fafbfc;
+  --color-card: #ffffff;
+  --color-ink: #0f172a;
+
+  --color-border: #cbd5e1;
+}
+
+/* Override opacity colors explicitly to avoid color-mix() evaluation inside html2canvas */
+#script-diagnosis-report-pdf-root .bg-slate-50\/50 {
+  background-color: rgba(248, 250, 252, 0.5) !important;
+}
+#script-diagnosis-report-pdf-root .bg-slate-50\/40 {
+  background-color: rgba(248, 250, 252, 0.4) !important;
+}
+#script-diagnosis-report-pdf-root .bg-slate-50\/30 {
+  background-color: rgba(248, 250, 252, 0.3) !important;
+}
+#script-diagnosis-report-pdf-root .bg-white\/70 {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+#script-diagnosis-report-pdf-root .bg-orange-soft\/30 {
+  background-color: rgba(255, 241, 236, 0.3) !important;
+}
+#script-diagnosis-report-pdf-root .bg-emerald-50\/30 {
+  background-color: rgba(236, 253, 245, 0.3) !important;
+}
+#script-diagnosis-report-pdf-root .bg-orange\/5 {
+  background-color: rgba(255, 111, 57, 0.05) !important;
+}
+#script-diagnosis-report-pdf-root .bg-orange\/10 {
+  background-color: rgba(255, 111, 57, 0.10) !important;
+}
+
+#script-diagnosis-report-pdf-root .text-muted\/70 {
+  color: rgba(100, 116, 139, 0.7) !important;
+}
+#script-diagnosis-report-pdf-root .text-muted\/60 {
+  color: rgba(100, 116, 139, 0.6) !important;
+}
+#script-diagnosis-report-pdf-root .text-muted\/50 {
+  color: rgba(100, 116, 139, 0.5) !important;
+}
+
+#script-diagnosis-report-pdf-root .border-line\/60 {
+  border-color: rgba(237, 239, 242, 0.6) !important;
+}
+#script-diagnosis-report-pdf-root .border-line\/50 {
+  border-color: rgba(237, 239, 242, 0.5) !important;
+}
+#script-diagnosis-report-pdf-root .border-line\/40 {
+  border-color: rgba(237, 239, 242, 0.4) !important;
+}
+#script-diagnosis-report-pdf-root .border-line\/30 {
+  border-color: rgba(237, 239, 242, 0.3) !important;
+}
+#script-diagnosis-report-pdf-root .border-line\/20 {
+  border-color: rgba(237, 239, 242, 0.2) !important;
+}
+
+#script-diagnosis-report-pdf-root .border-orange\/20 {
+  border-color: rgba(255, 111, 57, 0.20) !important;
+}
+#script-diagnosis-report-pdf-root .border-orange\/15 {
+  border-color: rgba(255, 111, 57, 0.15) !important;
+}
+
+#script-diagnosis-report-pdf-root .shadow-orange\/20 {
+  box-shadow: 0 10px 15px -3px rgba(255, 111, 57, 0.2), 0 4px 6px -4px rgba(255, 111, 57, 0.2) !important;
+}
+
+

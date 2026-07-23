@@ -1,0 +1,6 @@
+{
+  "name": "Douyin Script Optimizer",
+  "description": "Short video script editor with emotion curve analysis and structure optimization according to Douyin 2026 rules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

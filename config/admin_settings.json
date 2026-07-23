@@ -1,0 +1,123 @@
+{
+  "version": 4,
+  "updated_at": "2026-07-22T16:52:02.484Z",
+  "isPasswordChanged": false,
+  "passwordHash": "3e2e024ca1eee889f8bbb048194ddb5ebbcc4428dc8241fdbde3968de4466904",
+  "apiConfigs": {
+    "providers": [
+      {
+        "id": "gemini",
+        "name": "Google Gemini",
+        "apiBase": "https://generativelanguage.googleapis.com",
+        "apiKey": "gcm:108a6dfc147c8c132687e58c:fa7bdd5314ea41bb040e9bbe3441d2cd:35b6d62bf4824707dfc3cb8cf5415228ff918979206456f209f189f8dd7b",
+        "modelId": "gemini-2.5-flash"
+      },
+      {
+        "id": "openai",
+        "name": "OpenAI",
+        "apiBase": "https://api.openai.com/v1",
+        "apiKey": "",
+        "modelId": "gpt-4o"
+      },
+      {
+        "id": "deepseek",
+        "name": "DeepSeek",
+        "apiBase": "https://api.deepseek.com/v1",
+        "apiKey": "",
+        "modelId": "deepseek-chat"
+      }
+    ]
+  },
+  "modelRouting": {
+    "defaultModel": "gemini",
+    "taskRules": [
+      {
+        "taskType": "script_writing",
+        "providerId": "gemini",
+        "modelId": "gemini-2.5-flash"
+      },
+      {
+        "taskType": "video_analysis",
+        "providerId": "gemini",
+        "modelId": "gemini-2.5-flash"
+      },
+      {
+        "taskType": "voice_clone",
+        "providerId": "openai",
+        "modelId": "tts-1"
+      }
+    ]
+  },
+  "smartLoop": {
+    "enabled": true,
+    "maxIterations": 5,
+    "timeoutSeconds": 300,
+    "retryIntervalSeconds": 15
+  },
+  "agentPresets": {
+    "presets": [
+      {
+        "id": "expert_copywriter",
+        "name": "自媒体爆款文案专家",
+        "systemPrompt": "你是一个资深自媒体博主和爆款视频文案策划师。你的任务是写出高留存率、高互动率的短视频口播脚本。",
+        "temperature": 0.7
+      },
+      {
+        "id": "code_reviewer",
+        "name": "AI 编程助理",
+        "systemPrompt": "你是一个精通全栈开发的编程助理，能够帮助用户编写、调试和维护高质量代码。",
+        "temperature": 0.2
+      }
+    ]
+  },
+  "voiceClonePresets": {
+    "presets": [
+      {
+        "id": "voice_male_tech",
+        "name": "科技男音",
+        "voiceFileUrl": "/uploads/presets/tech_male.mp3",
+        "gender": "male"
+      },
+      {
+        "id": "voice_female_news",
+        "name": "知性女音",
+        "voiceFileUrl": "/uploads/presets/news_female.mp3",
+        "gender": "female"
+      }
+    ]
+  },
+  "avatarPresets": {
+    "presets": [
+      {
+        "id": "avatar_young_man",
+        "name": "阳光青年",
+        "imageUrl": "/uploads/presets/avatar_man.jpg",
+        "aspectRatio": "9:16"
+      },
+      {
+        "id": "avatar_business_woman",
+        "name": "职场女性",
+        "imageUrl": "/uploads/presets/avatar_woman.jpg",
+        "aspectRatio": "9:16"
+      }
+    ]
+  },
+  "contentAssessment": {
+    "assessmentModels": [
+      {
+        "id": "viral_v1",
+        "name": "爆款留存与吸引力评估模型 v1.0",
+        "evaluationPrompt": "请对以下文案进行爆款潜质诊断，打分范围为 0-100。请输出多维留存率分析、文案吸睛钩子诊断等。"
+      }
+    ]
+  },
+  "engineTokens": [
+    {
+      "id": "tok_test_123",
+      "prefix": "engine_test...",
+      "hash": "e90a27512ddee640994dbca991c3a3e503bbb9e5b1edfdd2ef3df0dd303354d6",
+      "createdAt": "2026-07-22T16:42:58.471Z",
+      "description": "Acceptance Test Token"
+    }
+  ]
+}
