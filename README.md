@@ -31,3 +31,17 @@
 * **接口路径**：`GET /api/v1/engine/config`
 * **鉴权方式**：标准 **`Authorization: Bearer <token>`** 头（严格锁定）。
 * **资源处理**：对于 `voiceClonePresets` 与 `avatarPresets` 内的静态资产 URL，返回时自动拼接为带 `APP_URL` 的绝对路径。
+
+---
+
+## 🧪 回归测试 (Regression Tests)
+
+项目内置了一套回归测试（`src/tests/regression.test.ts`），覆盖评分引擎 B1/B3/B4/B5/B6/B7 各档位计算与 F2 数字守卫（Guard）的文本纠正逻辑。
+
+```bash
+npm test
+```
+
+该命令等价于以 `RUN_REGRESSION_TEST=true` 启动 `server.ts`：此时进程只运行测试套件并退出，不会启动 HTTP 服务。
+
+每个套件会输出 `=== __xxxTest: PASS ===` 或 `FAIL`，逐条用例则打印 `OK` / `FAIL` 及期望值与实际值，便于定位差异。
